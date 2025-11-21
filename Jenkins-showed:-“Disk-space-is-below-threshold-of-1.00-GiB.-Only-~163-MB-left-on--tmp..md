@@ -77,6 +77,7 @@ Then click **“Bring this node back online”** in Jenkins UI.
 ***
 
 [root@rhel-vm opt]# sudo vgdisplay
+
   --- Volume group ---
   VG Name               rootvg
   System ID
@@ -99,10 +100,14 @@ Then click **“Bring this node back online”** in Jenkins UI.
   VG UUID               oIvCcd-bn2k-q6Rg-m5Of-P1wS-ASkr-xtyoVv
 
 [root@rhel-vm opt]#
+
 [root@rhel-vm opt]# df -Th /tmp
 Filesystem                Type  Size  Used Avail Use% Mounted on
 /dev/mapper/rootvg-rootlv xfs   2.0G  1.9G  164M  92% /
+
+
 [root@rhel-vm opt]# sudo xfs_growfs /dev/rootvg/tmplv
+
 xfs_growfs: /dev/rootvg/tmplv is not a mounted XFS filesystem
 [root@rhel-vm opt]# sudo xfs_growfs /tmp
 xfs_growfs: /tmp is not a mounted XFS filesystem
@@ -112,7 +117,9 @@ Filesystem                 Size  Used Avail Use% Mounted on
 [root@rhel-vm opt]# sudo lvextend -l +100%FREE /dev/mapper/rootvg-rootlv
   Size of logical volume rootvg/rootlv changed from 2.00 GiB (512 extents) to <37.02 GiB (9477 extents).
   Logical volume rootvg/rootlv successfully resized.
+
 [root@rhel-vm opt]# sudo xfs_growfs /
+
 meta-data=/dev/mapper/rootvg-rootlv isize=512    agcount=4, agsize=131072 blks
          =                       sectsz=4096  attr=2, projid32bit=1
          =                       crc=1        finobt=1, sparse=1, rmapbt=0
@@ -124,9 +131,11 @@ log      =internal log           bsize=4096   blocks=2560, version=2
          =                       sectsz=4096  sunit=1 blks, lazy-count=1
 realtime =none                   extsz=4096   blocks=0, rtextents=0
 data blocks changed from 524288 to 9704448
+
 [root@rhel-vm opt]# df -Th /
 Filesystem                Type  Size  Used Avail Use% Mounted on
 /dev/mapper/rootvg-rootlv xfs    38G  2.1G   35G   6% /
+
 [root@rhel-vm opt]# sudo systemctl restart jenkins
 [root@rhel-vm opt]# sudo systemctl enable jenkins
 [root@rhel-vm opt]# sudo systemctl start jenkins
